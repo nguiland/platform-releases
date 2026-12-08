@@ -1,0 +1,47 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: forgejo-registry-provisioner
+  namespace: platform
+spec:
+  releaseName: forgejo-registry-provisioner
+  interval: 10m
+  dependsOn:
+    - name: forgejo
+  chart:
+    spec:
+      chart: platform/charts/forgejo-registry-provisioner
+      version: 0.1.0
+      sourceRef:
+        kind: HelmRepository
+        name: oci-registry
+      interval: 10m
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    fullnameOverride: forgejo-registry-provisioner
+    image:
+      repository: ${IMAGE_REGISTRY_HOST}/platform/apps/forgejo-registry-provisioner
+    config:
+      controller:
+        retryInterval: 1m
+        reconcileInterval: 10m
+      forgejo:
+        apiURL: ${FORGEJO_SCHEME}://${FORGEJO_HOST}
+        administratorCredentialsSecret:
+          name: forgejo-admin
+          namespace: platform
+      namespace:
+        tenantKey: capsule.clastix.io/tenant
+      registry:
+        endpoints:
+          - id: forgejo-host
+            url: ${FORGEJO_SCHEME}://${FORGEJO_HOST}
+          - id: image-registry-host
+            url: ${IMAGE_REGISTRY_SCHEME}://${IMAGE_REGISTRY_HOST}
+        sharedReaderTeam: package-readers
+        publisherTeam: package-publishers

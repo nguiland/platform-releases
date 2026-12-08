@@ -1,0 +1,11 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: oci-registry
+  namespace: platform
+spec:
+  type: oci
+  url: oci://${IMAGE_REGISTRY_HOST}
+  interval: 5m
+  secretRef:
+    name: forgejo-docker-config

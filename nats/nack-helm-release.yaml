@@ -1,0 +1,39 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: nack
+  namespace: platform
+spec:
+  interval: 10m
+  timeout: 10m
+  dependsOn:
+    - name: nats
+  chart:
+    spec:
+      chart: nack
+      version: 0.35.*
+      sourceRef:
+        kind: HelmRepository
+        name: nats
+      interval: 5m
+  releaseName: nack
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  test:
+    enable: false
+  values:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+    jetstream:
+      enabled: true
+      nats:
+        url: nats://nats.platform.svc.cluster.local:4222

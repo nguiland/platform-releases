@@ -1,0 +1,16 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: keycloak
+  namespace: platform
+spec:
+  cluster:
+    name: postgres
+  name: keycloak
+  login: true
+  superuser: false
+  createdb: false
+  createrole: false
+  passwordSecret:
+    name: keycloak-postgres
+  databaseRoleReclaimPolicy: retain
