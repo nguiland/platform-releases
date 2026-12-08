@@ -24,4 +24,4 @@ spec:
       retries: 3
   values:
     image:
-      repository: ${IMAGE_REGISTRY_HOST}/platform/apps/git-event-listener
+      repository: ${IMAGE_REGISTRY_HOST}:${IMAGE_REGISTRY_PORT}/platform/apps/git-event-listener

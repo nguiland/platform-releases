@@ -5,7 +5,7 @@ metadata:
   namespace: platform
 spec:
   type: oci
-  url: oci://${IMAGE_REGISTRY_HOST}
+  url: oci://${IMAGE_REGISTRY_HOST}:${IMAGE_REGISTRY_PORT}
   interval: 5m
   secretRef:
     name: forgejo-docker-config
