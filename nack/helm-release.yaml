@@ -6,8 +6,6 @@ metadata:
 spec:
   interval: 10m
   timeout: 10m
-  dependsOn:
-    - name: nats
   chart:
     spec:
       chart: nack
