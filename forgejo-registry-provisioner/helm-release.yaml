@@ -34,7 +34,6 @@ spec:
         apiURL: ${FORGEJO_SCHEME}://${FORGEJO_HOST}
         administratorCredentialsSecret:
           name: forgejo-admin
-          namespace: platform
       namespace:
         tenantKey: capsule.clastix.io/tenant
       registry:
